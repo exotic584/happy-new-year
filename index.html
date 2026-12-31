@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Prompt,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+body{background:linear-gradient(#020617,#0b1536 55%,#171230 85%,#171230)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.stage{transition:opacity .9s,transform .9s,visibility .9s}
+.hide{opacity:0!important;visibility:hidden;pointer-events:none!important;transform:translateY(-24px)}
+.gold{font-family:Cinzel,serif;background:linear-gradient(100deg,#b7791f,#ffd166 30%,#fff7d6 50%,#ffd166 70%,#b7791f);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;filter:drop-shadow(0 0 18px #f59e0b88)}
+@keyframes shine{to{background-position:-200% 0}}
+.glass{background:rgba(10,16,42,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffd16699;box-shadow:0 0 30px #f59e0b40,inset 0 1px 0 #ffffff25}
+button:focus-visible,#popper:focus-visible{outline:2px solid #ffd166;outline-offset:3px}
+#popper{touch-action:none;cursor:grab;height:min(72vh,500px);max-width:90vw;overflow:visible}
+.spark{position:absolute;color:#fff3c4;animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+#s1,#s2,#s3{height:100%;height:100dvh;bottom:auto}
+#s3{padding:calc(12px + env(safe-area-inset-top)) 4vw calc(12px + env(safe-area-inset-bottom))}
+#card{font-size:16px;width:100%;max-width:34em;max-height:100%;overflow-y:auto;padding:1.5em 1.1em;border-radius:1.5em}
+#cTitle{font-size:1.65em;line-height:1.4;text-wrap:balance}
+#cBody{margin-top:.8em;line-height:1.75}
+#cBody p{text-wrap:balance}
+#cFrom{margin-top:.9em}
+#card button{font-size:.88em;padding:.5em 1.1em}
+#popper{height:62vh;height:min(62dvh,720px)}
+#title h1{font-size:clamp(2.2rem,min(11vw,13vh),7.5rem)!important}
+</style>
+</head>
+<body>
+<div style="position:fixed;left:0;right:0;bottom:8%;height:30%;background:radial-gradient(60% 100% at 50% 100%,#f59e0b33,#6366f122 55%,transparent)"></div>
+<canvas id="bg"></canvas>
+<canvas id="fx"></canvas>
+
+<section id="s1" class="stage fixed inset-0 flex flex-col items-center justify-center">
+  <svg id="popper" viewBox="0 0 300 520" tabindex="0" role="button" aria-label="ดึงเชือกพลุกระดาษ">
+    <defs>
+      <linearGradient id="red" x1="0" x2="1"><stop stop-color="#6d0b1e"/><stop offset=".4" stop-color="#e11d48"/><stop offset="1" stop-color="#5b0818"/></linearGradient>
+      <linearGradient id="au" x1="0" x2="1"><stop stop-color="#a16207"/><stop offset=".4" stop-color="#fff0b3"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+      <clipPath id="cp"><path d="M60 60L240 60L158 300Q150 312 142 300Z"/></clipPath>
+    </defs>
+    <line id="rope" x1="150" y1="305" x2="150" y2="385" stroke="#ffe7a3" stroke-width="3" stroke-dasharray="7 2"/>
+    <circle id="ring" cx="150" cy="405" r="20" fill="transparent" stroke="url(#au)" stroke-width="8"/>
+    <g id="cone">
+      <path d="M60 60L240 60L158 300Q150 312 142 300Z" fill="url(#red)"/>
+      <g clip-path="url(#cp)" stroke="url(#au)" stroke-width="14" fill="none">
+        <path d="M30 100L270 150M30 170L270 220M30 240L270 290"/>
+      </g>
+      <g fill="#fff3c4"><path d="M150 92l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><circle cx="110" cy="90" r="4"/><circle cx="196" cy="106" r="5"/><circle cx="160" cy="163" r="3"/><circle cx="135" cy="232" r="3"/></g>
+      <ellipse cx="150" cy="60" rx="90" ry="18" fill="#3b0a14" stroke="url(#au)" stroke-width="8"/>
+    </g>
+  </svg>
+  <p class="animate-pulse text-amber-200 text-lg px-6 text-center" style="text-shadow:0 0 12px #f59e0b">ลากเชือกเพื่อดึงฉลองปีใหม่</p>
+  <p class="text-slate-400 text-xs mt-1">หรือแตะค้าง / ดับเบิลคลิก</p>
+</section>
+
+<section id="s2" class="stage hide fixed inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-4">
+  <div id="title" class="relative">
+    <h1 class="gold font-extrabold leading-tight" style="font-size:clamp(2.6rem,9vw,7rem)">Happy New Year<br>2027</h1>
+    <p class="mt-3 text-xl md:text-3xl text-amber-100" style="text-shadow:0 0 16px #f59e0b">สวัสดีปีใหม่ 2027 นะคริส</p>
+  </div>
+  <button id="next" class="stage hide glass pointer-events-auto absolute rounded-full px-10 py-3 text-lg text-amber-100" style="bottom:calc(9% + env(safe-area-inset-bottom))">ไปกันต่อ</button>
+</section>
+
+<section id="s3" class="stage hide fixed inset-0 flex items-center justify-center p-5 pointer-events-none">
+  <article id="card" class="glass pointer-events-auto text-center">
+    <h2 id="cTitle" class="font-semibold text-amber-200"></h2>
+    <div id="cBody" class="font-light"></div>
+    <p id="cFrom" class="text-right text-amber-100"></p>
+    <div class="mt-4 flex flex-wrap justify-center gap-2">
+      <button class="snd glass rounded-full px-4 py-2"></button>
+      <button id="rapid" class="glass rounded-full px-4 py-2">จุดพลุรัว ๆ</button>
+      <button id="again" class="glass rounded-full px-4 py-2">ย้อนกลับไปดึงใหม่</button>
+    </div>
+    <p class="mt-3 text-slate-300" style="font-size:.75em">แตะท้องฟ้านอกการ์ดเพื่อจุดพลุเพิ่ม</p>
+  </article>
+</section>
+
+<button id="mute" class="snd glass fixed right-3 rounded-full px-4 py-2 text-sm z-10" style="top:calc(12px + env(safe-area-inset-top))"></button>
+<canvas id="top"></canvas>
+
+<script>
+// ===== แก้ข้อความการ์ดได้ที่นี่ =====
+const CONFIG = {
+  title: "สุขสันต์วันปีใหม่ 2027",
+  body: "ถึงไม่ได้อยู่ด้วยกันติกก้จะฝากบทความนี้ไว้\nขอให้ทุกวันของคริสเต็มไปด้วยรอยยิ้มแบบมีความสุขที่สุด\nสุขภาพแข็งแรงๆ ใจเบาสบาย\nไม่มีอะไรต้องมาทำให้คริสเครียดได้อีก\nสิ่งที่คริสตั้งใจไว้ให้สำเร็จสมหวังนะ\nและขอให้ปี 2027 เป็นปีที่ใจดีกับคริสสุดๆนะ\nอยู่กับติกไปเรื่อยๆนะจนกว่าจะเบื่อไปเลยล่ะฮิๆ",
+  from: "จาก ติก คนที่รักคริสเสมอมา"
+};
+
+const $ = s => document.querySelector(s);
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.random() * a.length | 0];
+cTitle.textContent = CONFIG.title; cBody.replaceChildren(...CONFIG.body.split("\n").map(line => Object.assign(document.createElement("p"), { textContent: line }))); cFrom.textContent = CONFIG.from;
+
+/* ---------- เสียง ---------- */
+let ac, master, noiseBuf, muted = false, lastBoom = 0;
+function initAudio() {
+  const A = window.AudioContext || window.webkitAudioContext;
+  if (!A) return;
+  if (!ac) {
+    ac = new A();
+    master = ac.createGain(); master.gain.value = muted ? 0 : .6;
+    master.connect(ac.destination);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  if (ac.state === "suspended") ac.resume();
+}
+function env(node, vol, dur, at) {
+  const g = ac.createGain();
+  g.gain.setValueAtTime(vol, at);
+  g.gain.exponentialRampToValueAtTime(.001, at + dur);
+  node.connect(g); g.connect(master);
+}
+function noise(type, f1, f2, vol, dur, delay = 0) {
+  if (!ac || muted) return;
+  const at = ac.currentTime + delay, s = ac.createBufferSource(), f = ac.createBiquadFilter();
+  s.buffer = noiseBuf; f.type = type;
+  f.frequency.setValueAtTime(f1, at); f.frequency.exponentialRampToValueAtTime(f2, at + dur);
+  s.connect(f); env(f, vol, dur, at);
+  s.start(at); s.stop(at + dur);
+}
+function tone(f1, f2, vol, dur) {
+  if (!ac || muted) return;
+  const at = ac.currentTime, o = ac.createOscillator();
+  o.frequency.setValueAtTime(f1, at); o.frequency.exponentialRampToValueAtTime(f2, at + dur);
+  env(o, vol, dur, at); o.start(at); o.stop(at + dur);
+}
+function syncSound() { document.querySelectorAll(".snd").forEach(b => b.textContent = muted ? "เปิดเสียง" : "ปิดเสียง"); }
+document.querySelectorAll(".snd").forEach(b => b.onclick = () => {
+  muted = !muted; initAudio();
+  if (master) master.gain.value = muted ? 0 : .6;
+  syncSound();
+});
+syncSound();
+
+/* ---------- Canvas ---------- */
+const bg = $("#bg"), fx = $("#fx"), top_ = $("#top");
+const b = bg.getContext("2d"), c = fx.getContext("2d"), t = top_.getContext("2d");
+let W, H, D, HZ, stars = [], city;
+function resize() {
+  W = innerWidth; H = innerHeight; D = Math.min(devicePixelRatio || 1, 2); HZ = H * .86;
+  for (const [cv, x] of [[bg, b], [fx, c], [top_, t]]) { cv.width = W * D; cv.height = H * D; x.setTransform(D, 0, 0, D, 0, 0); }
+  stars = Array.from({ length: Math.min(170, W * H / 6000) }, () => [rnd(0, W), rnd(0, HZ * .8), rnd(.4, 1.4), rnd(0, 6.3)]);
+  // เงาเมืองริมน้ำ + พระปรางค์
+  city = new Path2D();
+  for (let x = 0, i = 0; x < W; i++) {
+    const w = 14 + (i * 37) % 26, h = 8 + (i * 53) % 41;
+    city.rect(x, HZ - h, w, h + 1); x += w + 2;
+  }
+  const px = W * .16, s = Math.min(1, W / 700) * .8 + .2;
+  for (const [dx, k] of [[0, 1], [-42, .5], [42, .5]]) {
+    const x = px + dx * s, q = s * k;
+    city.moveTo(x - 30 * q, HZ);
+    [[-18, -35], [-13, -70], [-7, -100], [-1.5, -118], [0, -145], [1.5, -118], [7, -100], [13, -70], [18, -35], [30, 0]]
+      .forEach(([a, y]) => city.lineTo(x + a * q, HZ + y * q));
+  }
+}
+addEventListener("resize", resize); resize();
+
+function drawBg(now) {
+  b.clearRect(0, 0, W, H);
+  b.fillStyle = "#fff";
+  for (const [x, y, r, p] of stars) { b.globalAlpha = .3 + .3 * Math.sin(now / 700 + p); b.fillRect(x, y, r, r); }
+  b.globalAlpha = 1;
+  b.fillStyle = "#050817"; b.fill(city);
+  b.fillStyle = "#070b1f"; b.fillRect(0, HZ, W, H - HZ);
+  // เงาสะท้อนพลุบนผิวน้ำ (ตัดเป็นแถบให้เป็นระลอก)
+  const n = 14, h = (H - HZ) / n;
+  for (let i = 0; i < n; i++) {
+    b.globalAlpha = .32 * (1 - i / n);
+    const sy = Math.max(0, HZ - (i + 1) * h * 4);
+    b.drawImage(fx, 0, sy * D, W * D, h * 4 * D, Math.sin(now / 400 + i) * 4, HZ + i * h, W, h - 1);
+  }
+  b.globalAlpha = 1;
+}
+
+/* ---------- พลุ ---------- */
+const PAL = [["#FFD166", "#F59E0B"], ["#ff3b5c", "#ff8fa3"], ["#ff2fd0", "#ffb3ec"], ["#22d3ee", "#a5f3fc"], ["#10b981", "#a7f3d0"], ["#ffffff", "#c7d2fe"], ["#FFD166", "#22d3ee"], ["#ff2fd0", "#10b981"], ["#ff3b5c", "#FFD166"]];
+const TYPES = ["peony", "chrys", "willow", "ring", "double", "palm", "crackle"];
+const MAX = 2200;
+let parts = [], rockets = [], conf = [], queue = [], wind = 0, lastType, running = false, nextAt = 0, count = 0;
+
+function add(x, y, vx, vy, col, life, o = {}) {
+  if (parts.length >= MAX) parts.shift();
+  parts.push({ x, y, vx, vy, col, life, max: life, g: .035, drag: .965, w: 2, ...o });
+}
+function explode(x, y) {
+  let type; do type = pick(TYPES); while (type === lastType); lastType = type;
+  const pal = pick(PAL), S = Math.min(1.25, Math.max(.65, Math.min(W, H) / 700)) * rnd(.75, 1.25);
+  const ball = (n, sp, o = {}, cols = pal, life = 70) => {
+    for (let i = 0; i < n; i++) {
+      const a = rnd(0, 6.283), v = sp * S * Math.sqrt(rnd(.25, 1));
+      add(x, y, Math.cos(a) * v, Math.sin(a) * v, pick(cols), life * rnd(.75, 1.2), o);
+    }
+  };
+  if (type === "peony") ball(130, 6);
+  if (type === "chrys") ball(110, 6.5, { trail: true }, pal, 85);
+  if (type === "willow") ball(100, 5, { g: .028, drag: .95, trail: true, w: 1.4 }, ["#FFD166", "#F59E0B"], 170);
+  if (type === "double") { ball(100, 7, {}, [pal[0]]); ball(60, 3.5, {}, [pal[1] === pal[0] ? "#fff" : pal[1]]); }
+  if (type === "ring") {
+    const tilt = rnd(.35, 1), rot = rnd(0, 3.14);
+    for (let i = 0; i < 72; i++) {
+      const a = i / 72 * 6.283, u = Math.cos(a) * 5.5 * S, v = Math.sin(a) * 5.5 * S * tilt;
+      add(x, y, u * Math.cos(rot) - v * Math.sin(rot), u * Math.sin(rot) + v * Math.cos(rot), pal[0], 75);
+    }
+    ball(25, 1.8, {}, [pal[1]]);
+  }
+  if (type === "palm") {
+    const arms = 7 + (Math.random() * 4 | 0);
+    for (let i = 0; i < arms; i++) for (let j = 4; j <= 14; j++) {
+      const a = i / arms * 6.283, v = j * .48 * S;
+      add(x, y, Math.cos(a) * v, Math.sin(a) * v - 1, pal[j > 11 ? 1 : 0], 80, { trail: j > 11, w: 2.8 });
+    }
+  }
+  if (type === "crackle") { ball(120, 5.5, { crackle: true }, pal, 90); for (let i = 0; i < 9; i++) noise("highpass", 3000, 5000, .08, .04, rnd(.7, 1.4)); }
+  add(x, y, 0, 0, "#fff", 8, { w: 24 * S, g: 0 });
+  const now = performance.now();
+  if (now - lastBoom > 90) { lastBoom = now; noise("lowpass", 700, 60, .5, 1.1); tone(110, 35, .35, .5); }
+}
+function launch() {
+  const y = rnd(H * .1, H * .5), x = rnd(W * .1, W * .9), dur = rnd(48, 75);
+  rockets.push({ x, y: HZ, vx: rnd(-.8, .8), vy: (y - HZ) / dur, life: dur, col: pick(PAL)[0] });
+  noise("bandpass", 350, 1800, .07, .7);
+}
+function schedule(now) {
+  if (!running || now < nextAt) return;
+  if (++count % 13 === 0) {
+    for (let i = 0; i < 7; i++) queue.push(now + i * 130);
+    nextAt = now + 2200;
+  } else {
+    launch(); if (Math.random() < .2) launch();
+    nextAt = now + rnd(380, 1100);
+  }
+}
+
+/* ---------- ลูปหลัก ---------- */
+let last = performance.now();
+function loop(now) {
+  const k = Math.min((now - last) / 16.67, 3); last = now;
+  wind = Math.sin(now / 9000) * .012;
+  schedule(now);
+  while (queue.length && queue[0] <= now) { queue.shift(); launch(); }
+
+  c.globalCompositeOperation = "destination-out";
+  c.fillStyle = `rgba(0,0,0,${1 - Math.pow(.76, k)})`; c.fillRect(0, 0, W, H);
+  c.globalCompositeOperation = "lighter"; c.lineCap = "round";
+
+  rockets = rockets.filter(r => {
+    r.x += r.vx * k; r.y += r.vy * k; r.life -= k;
+    c.fillStyle = r.col; c.fillRect(r.x - 1.5, r.y, 3, 7);
+    if (Math.random() < .5) add(r.x, r.y, rnd(-.4, .4), rnd(.3, 1.5), "#F59E0B", 20, { w: 1 });
+    if (r.life > 0) return true;
+    explode(r.x, r.y); return false;
+  });
+
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i], ox = p.x, oy = p.y, d = Math.pow(p.drag, k);
+    p.vx = p.vx * d + wind * k; p.vy = p.vy * d + p.g * k;
+    p.x += p.vx * k; p.y += p.vy * k; p.life -= k;
+    if (p.life <= 0) { parts[i] = parts[parts.length - 1]; parts.pop(); continue; }
+    let alpha = Math.min(1, p.life / p.max * 1.6);
+    if (p.crackle && p.life < p.max * .45) alpha = Math.random() < .25 ? 1 : 0;
+    c.globalAlpha = alpha; c.strokeStyle = p.col; c.lineWidth = p.w;
+    c.beginPath(); c.moveTo(ox, oy); c.lineTo(p.x + .1, p.y); c.stroke();
+    if (p.trail && Math.random() < .12 && parts.length < MAX) add(p.x, p.y, 0, .2, p.col, 22, { w: 1 });
+  }
+  c.globalAlpha = 1;
+
+  drawBg(now);
+  t.clearRect(0, 0, W, H);
+  conf = conf.filter(p => {
+    p.vx *= Math.pow(.97, k); p.vy = p.vy * Math.pow(.97, k) + .22 * k;
+    p.x += p.vx * k; p.y += p.vy * k; p.a += p.va * k; p.life -= k;
+    t.save(); t.translate(p.x, p.y); t.rotate(p.a);
+    t.globalAlpha = Math.max(0, Math.min(1, p.life / 40));
+    t.fillStyle = p.col; t.fillRect(-4, -p.h / 2, 8 * Math.cos(p.a * 2), p.h); t.restore();
+    return p.life > 0 && p.y < H + 30;
+  });
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ---------- ฉากที่ 1: ดึงเชือก ---------- */
+const svg = $("#popper"), rope = $("#rope"), ring = $("#ring"), cone = $("#cone");
+const PULL = 110;
+let stage = 1, pull = 0, down = false, dragged = false, startY = 0, downAt = 0, timers = [];
+
+function setPull(v) {
+  pull = Math.max(0, Math.min(PULL, v));
+  rope.setAttribute("y2", 385 + pull); ring.setAttribute("cy", 405 + pull);
+}
+function tension(now) {
+  if (stage === 1) {
+    if (down && !dragged && now - downAt > 180) setPull(pull + 2);
+    if (!down && pull > 0) setPull(pull * .8 - .5);
+    const s = pull / PULL * 4;
+    cone.setAttribute("transform", `translate(${rnd(-s, s)} ${rnd(-s, s) / 2})`);
+    if (pull >= PULL) fire();
+  }
+  requestAnimationFrame(tension);
+}
+requestAnimationFrame(tension);
+
+svg.addEventListener("pointerdown", e => {
+  initAudio(); down = true; dragged = false; startY = e.clientY; downAt = performance.now();
+  svg.setPointerCapture(e.pointerId);
+});
+svg.addEventListener("pointermove", e => {
+  if (!down) return;
+  const scale = svg.getBoundingClientRect().height / 520;
+  if (Math.abs(e.clientY - startY) > 8) dragged = true;
+  if (dragged) setPull((e.clientY - startY) / scale);
+});
+["pointerup", "pointercancel"].forEach(n => svg.addEventListener(n, () => down = false));
+svg.addEventListener("dblclick", () => { initAudio(); fire(); });
+svg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); initAudio(); fire(); } });
+svg.addEventListener("contextmenu", e => e.preventDefault());
+
+function fire() {
+  if (stage !== 1) return;
+  stage = 2; down = false;
+  const r = svg.getBoundingClientRect(), s = Math.min(r.width / 300, r.height / 520);
+  const x = r.left + r.width / 2, y = r.top + (r.height - 520 * s) / 2 + 60 * s;
+  for (let i = 0; i < 190; i++) {
+    const a = -1.5708 + rnd(-.8, .8), v = rnd(5, 21);
+    conf.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, a: rnd(0, 6), va: rnd(-.25, .25), h: rnd(6, 16), col: pick(PAL)[0], life: rnd(100, 190) });
+  }
+  for (let i = 0; i < 70; i++) {
+    const a = -1.5708 + rnd(-.6, .6), v = rnd(3, 13);
+    add(x, y, Math.cos(a) * v, Math.sin(a) * v, "#FFD166", rnd(30, 60));
+  }
+  noise("highpass", 900, 300, .9, .14); tone(420, 70, .7, .16);
+  if (navigator.vibrate) navigator.vibrate(40);
+  $("#s1").classList.add("hide");
+  timers = [
+    setTimeout(() => {
+      running = true; count = 0; nextAt = 0; $("#s2").classList.remove("hide");
+      for (let i = 0; i < 4; i++) queue.push(performance.now() + i * 220);
+    }, 700),
+    setTimeout(() => $("#next").classList.remove("hide"), 4500)
+  ];
+}
+
+/* ---------- ฉากที่ 3 ---------- */
+// ปรับขนาดตัวอักษรให้การ์ดพอดีจอทุกรุ่น
+function fitCard() {
+  const card = $("#card");
+  let fs = Math.max(14, Math.min(22, innerWidth / 25));
+  card.style.fontSize = fs + "px";
+  while (card.scrollHeight > card.clientHeight + 1 && fs > 11) card.style.fontSize = (fs -= .5) + "px";
+}
+addEventListener("resize", fitCard);
+document.fonts.ready.then(fitCard);
+$("#next").onclick = () => {
+  stage = 3; $("#s2").classList.add("hide"); $("#next").classList.add("hide");
+  $("#s3").classList.remove("hide");
+  $("#mute").style.display = "none"; fitCard();
+};
+$("#rapid").onclick = () => { initAudio(); const n = performance.now(); queue = Array.from({ length: 12 }, (_, i) => n + i * 110); };
+$("#again").onclick = () => {
+  timers.forEach(clearTimeout);
+  stage = 1; running = false; queue = []; rockets = []; parts = []; conf = []; setPull(0);
+  $("#s3").classList.add("hide"); $("#mute").style.display = ""; $("#s1").classList.remove("hide");
+};
+addEventListener("pointerdown", e => {
+  if (stage !== 3 || e.target.closest("#card,button")) return;
+  initAudio(); explode(e.clientX, e.clientY);
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) queue = []; });
+</script>
+</body>
+</html>
